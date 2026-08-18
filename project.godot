@@ -1,0 +1,27 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="analytics_module_test"
+config/description="End-to-end test project for the Analytics game SDK."
+config/version="1.0.0"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.5", "Forward Plus")
+analytics/enabled=true
+analytics/require_user_consent=false
+analytics/anonymous=true
+analytics/app_id="analytics-module-test"
+analytics/build_id="dev-local"
+analytics/app_version="1.0.0"
+analytics/build_channel="dev"
+analytics/endpoint=""
+
+[display]
+
+window/size/viewport_width=900
+window/size/viewport_height=640
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"

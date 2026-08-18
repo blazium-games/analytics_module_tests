@@ -1,0 +1,34 @@
+services:
+  analytics-server:
+    build:
+      context: ../example_analytics_server
+    ports:
+      - "8091:8091"
+    command:
+      - "-addr"
+      - "0.0.0.0:8091"
+      - "-data"
+      - "/data"
+    environment:
+      ANALYTICS_API_KEY: ${ANALYTICS_API_KEY:-}
+    volumes:
+      - analytics_store:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8091/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  server-smoke:
+    profiles: ["test"]
+    build:
+      context: ../example_analytics_server
+    depends_on:
+      analytics-server:
+        condition: service_healthy
+    environment:
+      ANALYTICS_SMOKE_URL: http://analytics-server:8091
+    entrypoint: ["/smoke.sh"]
+
+volumes:
+  analytics_store:

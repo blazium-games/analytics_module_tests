@@ -1,0 +1,14 @@
+.godot/
+.blazium/
+*.uid
+bin/
+*.exe
+*.pck
+*.log
+.vs/
+.idea/
+tmp/
+user://
+analytics_store/
+.env
+.multiuser_access_list.json
