@@ -12,3 +12,5 @@ user://
 analytics_store/
 .env
 .multiuser_access_list.json
+blazium/
+results/
